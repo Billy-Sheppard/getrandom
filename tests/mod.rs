@@ -1,7 +1,7 @@
 use core::mem::MaybeUninit;
 use getrandom::{fill, fill_uninit};
 
-#[cfg(all(feature = "wasm_js", target_arch = "wasm32", target_os = "unknown"))]
+#[cfg(all(feature = "wasm_js", target_family = "wasm", target_os = "unknown"))]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
 #[test]
@@ -177,7 +177,7 @@ fn test_huge_uninit() {
 
 #[test]
 #[cfg_attr(
-    target_arch = "wasm32",
+    target_family = "wasm",
     ignore = "The thread API always fails/panics on WASM"
 )]
 fn test_multithreading() {

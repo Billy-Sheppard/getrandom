@@ -1,7 +1,7 @@
 // WASI preview 2 requires enabled std
-#![cfg_attr(not(all(target_arch = "wasm32", target_env = "p2")), no_std)]
+#![cfg_attr(not(all(target_family = "wasm", target_env = "p2")), no_std)]
 
-#[cfg(not(any(test, all(target_arch = "wasm32", target_env = "p2"))))]
+#[cfg(not(any(test, all(target_family = "wasm", target_env = "p2"))))]
 #[panic_handler]
 fn panic(_info: &core::panic::PanicInfo) -> ! {
     unsafe extern "C" {

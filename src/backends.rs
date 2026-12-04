@@ -146,7 +146,7 @@ cfg_if! {
     ))] {
         mod apple_other;
         pub use apple_other::*;
-    } else if #[cfg(all(target_arch = "wasm32", target_os = "wasi"))] {
+    } else if #[cfg(all(target_family = "wasm", target_os = "wasi"))] {
         cfg_if! {
             if #[cfg(target_env = "p1")] {
                 mod wasi_p1;
@@ -179,7 +179,7 @@ cfg_if! {
     } else if #[cfg(all(target_arch = "x86_64", target_env = "sgx"))] {
         mod rdrand;
         pub use rdrand::*;
-    } else if #[cfg(all(target_arch = "wasm32", any(target_os = "unknown", target_os = "none")))] {
+    } else if #[cfg(all(target_family = "wasm", any(target_os = "unknown", target_os = "none")))] {
         cfg_if! {
             if #[cfg(feature = "wasm_js")] {
                 mod wasm_js;
